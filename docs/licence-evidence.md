@@ -1,6 +1,6 @@
 # Dependency and asset licence evidence
 
-No project licence is selected until implementation and provenance review are complete. This inventory covers planned dependencies, not inherited application source.
+The independently written foundation is offered under Apache-2.0 after source/provenance review. Third-party components retain their own licences. Each implementation and release milestone must be reviewed again before distribution.
 
 | Dependency / asset | Version or source | Evidence and intended use |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ No project licence is selected until implementation and provenance review are co
 | Kotlin coroutines | 1.11.0 | Apache-2.0; state and asynchronous transport. |
 | OkHttp | 5.4.0 | Apache-2.0, confirmed from the official repository's `LICENSE.txt`. WebSocket transport. |
 | Bouncy Castle | 1.85 | MIT, confirmed from the official repository's `LICENSE.html`. HKDF and ChaCha primitives. |
-| ACINQ `secp256k1-kmp` | 0.25.0 | Apache-2.0 from the published Maven POM and repository `LICENSE`. Key validation, ECDH and Schnorr operations. Native secp256k1 provenance and notices are checked during packaging. |
+| ACINQ `secp256k1-kmp` | 0.25.0 | Apache-2.0 from the published Maven POM and repository `LICENSE`. Key validation, ECDH and Schnorr operations. The bundled native secp256k1 implementation and its MIT provenance must be reviewed and included in the release notices. |
 | Gson | 2.14.0 | Apache-2.0; protocol JSON. |
 | OkHttp MockWebServer | 5.4.0 | Apache-2.0; test-only relay. Not shipped in the app. |
 | Space Grotesk | Variable, Medium/SemiBold | SIL Open Font License 1.1; font file and licence must be bundled. |

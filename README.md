@@ -33,3 +33,7 @@ See `docs/architecture.md` and `docs/licence-evidence.md`.
 ```
 
 The application ID is `sh.quantbit`, distinct from any previous installation.
+
+## Licence
+
+The independently written project source is offered under [Apache License 2.0](LICENSE). Third-party dependencies and the owner-supplied brand asset retain their respective notices; see `NOTICE.md`, `THIRD_PARTY_NOTICES.md`, and `docs/licence-evidence.md`.
