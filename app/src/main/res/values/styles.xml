@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.Quantbit" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/quantbit_ground</item>
+        <item name="android:colorAccent">@color/quantbit_handshake</item>
+        <item name="android:statusBarColor">@color/quantbit_ground</item>
+        <item name="android:navigationBarColor">@color/quantbit_ground</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
