@@ -10,7 +10,7 @@ The independently written foundation is offered under Apache-2.0 after source/pr
 | Kotlin coroutines | 1.11.0 | Apache-2.0; state and asynchronous transport. |
 | OkHttp | 5.4.0 | Apache-2.0, confirmed from the official repository's `LICENSE.txt`. WebSocket transport. |
 | Bouncy Castle | 1.85 | MIT, confirmed from the official repository's `LICENSE.html`. HKDF and ChaCha primitives. |
-| ACINQ `secp256k1-kmp` | 0.25.0 | Apache-2.0 from the published Maven POM and repository `LICENSE`. Key validation, ECDH and Schnorr operations. The bundled native secp256k1 implementation and its MIT provenance must be reviewed and included in the release notices. |
+| ACINQ `secp256k1-kmp` and `secp256k1-kmp-jni-android` / `secp256k1-kmp-jni-jvm` | 0.25.0 | Apache-2.0 from the published Maven POM and repository `LICENSE`. Key validation, ECDH and Schnorr operations. JNI Android is bundled for the app; JNI JVM is test-only. The bundled native secp256k1 implementation and its MIT provenance must be reviewed and included in the release notices. |
 | Gson | 2.14.0 | Apache-2.0; protocol JSON. |
 | OkHttp MockWebServer | 5.4.0 | Apache-2.0; test-only relay. Not shipped in the app. |
 | Space Grotesk | Variable, Medium/SemiBold | SIL Open Font License 1.1; font file and licence must be bundled. |

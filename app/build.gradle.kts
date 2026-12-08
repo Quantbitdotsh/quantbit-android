@@ -37,9 +37,11 @@ dependencies {
     implementation("com.squareup.okhttp3:okhttp:5.4.0")
     implementation("org.bouncycastle:bcprov-jdk18on:1.85")
     implementation("fr.acinq.secp256k1:secp256k1-kmp:0.25.0")
+    implementation("fr.acinq.secp256k1:secp256k1-kmp-jni-android:0.25.0")
     implementation("com.google.code.gson:gson:2.14.0")
 
     testImplementation("junit:junit:4.13.2")
+    testImplementation("fr.acinq.secp256k1:secp256k1-kmp-jni-jvm:0.25.0")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
     testImplementation("com.squareup.okhttp3:mockwebserver3:5.4.0")
 
