@@ -10,7 +10,7 @@ The independently written foundation is offered under Apache-2.0 after source/pr
 | Kotlin coroutines | 1.11.0 | Apache-2.0; state and asynchronous transport. |
 | OkHttp | 5.4.0 | Apache-2.0, confirmed from the official repository's `LICENSE.txt`. WebSocket transport. |
 | Bouncy Castle | 1.85 | MIT, confirmed from the official repository's `LICENSE.html`. HKDF and ChaCha primitives. |
-| ACINQ `secp256k1-kmp` and `secp256k1-kmp-jni-android` / `secp256k1-kmp-jni-jvm` | 0.25.0 | Apache-2.0 from the published Maven POM and repository `LICENSE`. Key validation, ECDH and Schnorr operations. JNI Android is bundled for the app; JNI JVM is test-only. The bundled native secp256k1 implementation and its MIT provenance must be reviewed and included in the release notices. |
+| ACINQ `secp256k1-kmp` and `secp256k1-kmp-jni-android` / `secp256k1-kmp-jni-jvm` | 0.25.0 | Apache-2.0, copyright 2014 ACINQ SAS, from the published Maven POM and repository `LICENSE`. Key validation, ECDH and Schnorr operations. JNI Android is bundled for the app; JNI JVM is test-only. Native secp256k1 is pinned at `a0e2e23a71bf2aaae910f81cb2bd8aa0ae49d544`, MIT; its exact `COPYING` text is bundled in `native-secp256k1-MIT.txt`. |
 | Gson | 2.14.0 | Apache-2.0; protocol JSON. |
 | OkHttp MockWebServer | 5.4.0 | Apache-2.0; test-only relay. Not shipped in the app. |
 | Space Grotesk | Variable, Medium/SemiBold | SIL Open Font License 1.1; font file and licence must be bundled. |
@@ -21,7 +21,11 @@ The independently written foundation is offered under Apache-2.0 after source/pr
 
 NIP-44 v2 and NIP-17 are public technical references. Their prose and pseudocode are not copied into this repository.
 
-`TODO:` the NIPs repository did not expose a licence through GitHub's licence endpoint. The official vector file is at `paulmillr/nip44/nip44.vectors.json`, with SHA-256 `269ed0f69e4c192512cc779e78c555090cebc7c785b609e338a62afc3ce25040`. Before bundling or generating tests from it, record a clear usage basis and preserve its source URL and checksum.
+The complete `paulmillr/nip44/nip44.vectors.json` file is not bundled or distributed. Its recorded SHA-256 is `269ed0f69e4c192512cc779e78c555090cebc7c785b609e338a62afc3ce25040`. Tests assert only the conversation-key and payload interoperability constants needed by the public protocol; no licence is inferred for the complete vector file. Confirm its usage basis before bundling that file in a future release.
+
+## Debug-pilot runtime check
+
+The resolved debug runtime classpath was inspected before packaging. AndroidX, Kotlin serialization and annotations, Okio, Guava listenablefuture, JSpecify, and Error Prone annotations are Apache-2.0 components in addition to the direct dependencies above. Maven POM licence declarations were checked for JSpecify 1.0.0, listenablefuture 1.0 via guava-parent 26.0-android, JetBrains annotations 23.0.0, and Error Prone annotations 2.48.0. The packaged `runtime-attribution.txt` records these components; the full Apache-2.0 text is included in the APK.
 
 ## Provenance gate
 

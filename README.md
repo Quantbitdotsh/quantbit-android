@@ -64,4 +64,4 @@ See `docs/architecture.md`, `docs/validation.md`, and `docs/licence-evidence.md`
 
 ## Licence
 
-The independently written project source is offered under [Apache License 2.0](LICENSE). Third-party dependencies and the owner-supplied brand asset retain their respective notices; see `NOTICE.md`, `THIRD_PARTY_NOTICES.md`, and `docs/licence-evidence.md`.
+The independently written project source is offered under [Apache License 2.0](LICENSE). Third-party dependencies and the owner-supplied brand asset retain their respective notices; see `NOTICE.md`, `THIRD_PARTY_NOTICES.md`, and `docs/licence-evidence.md`. Apache-2.0, native secp256k1 MIT, Bouncy Castle MIT, runtime attribution, and font notices are packaged in `app/src/main/assets/licenses/`.

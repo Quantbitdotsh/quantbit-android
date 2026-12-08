@@ -1,0 +1,25 @@
+QUANTBIT Android local-relay debug pilot
+
+The independently written application source is offered under Apache License 2.0.
+The full Apache License 2.0 text is included in Apache-2.0.txt.
+
+Third-party runtime components retain their own licences and notices:
+- ACINQ secp256k1-kmp 0.25.0, copyright 2014 ACINQ SAS, Apache License 2.0.
+  https://github.com/ACINQ/secp256k1-kmp/tree/v0.25.0
+- Native secp256k1, commit a0e2e23a71bf2aaae910f81cb2bd8aa0ae49d544, MIT.
+  The copyright and permission notice are included in native-secp256k1-MIT.txt.
+- Bouncy Castle 1.85, MIT. See bouncycastle-MIT.txt.
+- AndroidX / Jetpack Compose, Google, Apache License 2.0.
+- Kotlin, coroutines, serialization, and annotations, JetBrains, Apache License 2.0.
+- OkHttp and Okio, Square, Apache License 2.0.
+- Gson, Guava listenablefuture, and Error Prone annotations, Google, Apache License 2.0.
+- JSpecify, Apache License 2.0.
+
+Space Grotesk and IBM Plex Mono are bundled under SIL Open Font License 1.1.
+Their font copyright and licence texts are included alongside this notice.
+
+The QUANTBIT pixel-arch mark was supplied by the project owner; no third-party
+logo licence is inferred.
+
+This is a debug-signed, emulator-validated local-relay pilot, not a production
+security release. No independent application security audit is claimed.
