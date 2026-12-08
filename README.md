@@ -2,23 +2,23 @@
 
 Native Android project written with Kotlin and Jetpack Compose.
 
-**Status: independent implementation in progress.** This is not a production release or an installable messenger yet.
+**Status: local-relay debug pilot.** The normal workflow creates/restores an identity, encrypts private messages, and reports recipient receipts through a configured loopback relay. This is not a production release, public-relay service, BLE mesh, or independently audited security product.
 
-## Product direction
+## Implemented pilot
 
-QUANTBIT explores private peer-to-peer communication without accounts. The first Android milestone is a native workspace with Keystore-wrapped identity, encrypted private messages, explicit delivery states, and independently implemented Bluetooth LE and relay transports.
+- secp256k1 identity whose private scalar is encrypted with an AES-GCM key in Android Keystore; corrupt or incomplete stored identity fails closed.
+- NIP-44 v2 encryption and NIP-17 gift-wrap private messages, with event signature verification.
+- A selected recipient public key, an empty initial timeline, and a composer connected to the real transport. No seeded conversations or fabricated peers.
+- Explicit sending, relay-accepted, delivered, read, received, and failed states. Relay `OK` alone never means delivered.
+- Delivery/read receipts bound to the sender and inner private-message ID. Message history and outbox are in memory only.
+- Owner-supplied branding, local Space Grotesk/IBM Plex Mono fonts, Prism Lattice styling, and an explicitly simulated Anatomy explanation.
 
-The application uses the owner-supplied pixel-arch mark and the Prism Lattice design language: dark lattice, white typography, spectral strokes, and reduced-motion support.
+## Limitations
 
-## Implementation boundaries
-
-- No upstream application source, compatibility package names, or inherited application assets are used.
-- Public protocol specifications and official Android APIs are used instead of legacy adapters.
-- Runtime dependencies must have a recorded, compatible licence before use.
-- Bluetooth LE is not represented as validated until physical-device tests are complete.
-- Public-relay deployment, production signing, and independent security review are outside the current milestone.
-
-See `docs/architecture.md` and `docs/licence-evidence.md`.
+- Only loopback WebSocket relay staging is implemented. Automatic reconnect, inbox discovery, relay authentication, persistent history, and public-relay deployment are not included.
+- Bluetooth LE transport, mesh routing, multi-hop behavior, and physical-device BLE validation are not implemented or claimed.
+- QPX, QB-PQ1, hybrid post-quantum cryptography, and forward secrecy are not implemented in this pilot. Anatomy is a target-structure illustration, not an observed route.
+- The APK is debug-signed. Production signing, release hardening, and an independent security audit remain separate requirements.
 
 ## Toolchain
 
@@ -28,11 +28,39 @@ See `docs/architecture.md` and `docs/licence-evidence.md`.
 - Compile/target SDK 37; minimum SDK 26
 - Compose BOM 2026.06.01
 
+The application ID is `sh.quantbit`.
+
+## Build and configure
+
 ```bash
 ./gradlew :app:assembleDebug
 ```
 
-The application ID is `sh.quantbit`, distinct from any previous installation.
+The default relay endpoint is empty and the UI reports `Relay unavailable`. For a loopback-only staging build, set `QUANTBIT_RELAY_URL` when running Gradle. Do not embed credentials, private keys, or a public relay URL.
+
+```bash
+export QUANTBIT_RELAY_URL="ws://127.0.0.1:58087/"
+./gradlew :app:installDebug
+```
+
+The relay must accept Nostr `EVENT`, `REQ`, and `OK` messages for kind 1059 gift wraps. On an emulator, map a device loopback port to the host fixture rather than exposing the host relay:
+
+```bash
+adb reverse tcp:58087 tcp:<host-relay-port>
+```
+
+Debug builds permit cleartext only for this local staging setup. The relay client rejects non-loopback and non-`ws` endpoints.
+
+## Validation
+
+```bash
+./gradlew :app:testDebugUnitTest :app:lintDebug
+./gradlew :app:connectedDebugAndroidTest
+```
+
+The relay integration instrumentation runs only when `QUANTBIT_RELAY_URL` is configured and a corresponding loopback fixture is available. Other identity and UI instrumentation tests do not need a relay. The integration uses a fresh synthetic recipient identity and sends only synthetic text.
+
+See `docs/architecture.md`, `docs/validation.md`, and `docs/licence-evidence.md`.
 
 ## Licence
 

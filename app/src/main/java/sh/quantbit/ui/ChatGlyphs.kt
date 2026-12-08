@@ -11,11 +11,11 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun OfflineGlyph() {
+fun RelayGlyph() {
     Canvas(modifier = Modifier.size(18.dp, 14.dp)) {
         val stroke = Stroke(width = 1.dp.toPx(), cap = StrokeCap.Square)
         drawArc(
-            color = Ink50,
+            color = Handshake,
             startAngle = 205f,
             sweepAngle = 130f,
             useCenter = false,
@@ -23,16 +23,7 @@ fun OfflineGlyph() {
             size = androidx.compose.ui.geometry.Size(size.width - 4f, size.height),
             style = stroke,
         )
-        drawArc(
-            color = Ink50,
-            startAngle = 215f,
-            sweepAngle = 110f,
-            useCenter = false,
-            topLeft = Offset(5f, 7f),
-            size = androidx.compose.ui.geometry.Size(size.width - 10f, size.height - 6f),
-            style = stroke,
-        )
-        drawLine(Ink50, Offset(3f, size.height - 1f), Offset(size.width - 2f, 1f), strokeWidth = 1.dp.toPx())
+        drawCircle(color = Handshake, radius = 1.5.dp.toPx())
     }
 }
 
