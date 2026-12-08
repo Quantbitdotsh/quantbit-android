@@ -27,7 +27,7 @@ Build a native Android pilot with owner-supplied branding and independently writ
 
 ## Current state
 
-The native Android foundation is being established. Protocol, Keystore, BLE, relay, and UI milestones are not represented as complete until validated separately.
+The native foundation now includes a Prism Lattice chat workspace with the owner-supplied logo, local fonts, a conversation header, bottom message bubbles, a local-only composer, and a six-layer Anatomy dialog. It uses synthetic preview content and local in-memory messages only; it does not claim transport delivery. Protocol, Keystore, BLE, relay, and production messaging milestones are not represented as complete until validated separately.
 
 ## Public references
 

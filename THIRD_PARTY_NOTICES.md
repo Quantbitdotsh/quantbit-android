@@ -24,7 +24,7 @@ The pixel-arch mark was supplied by the project owner. The application does not 
 
 ## Font boundary
 
-Space Grotesk and IBM Plex Mono are not bundled in this foundation. If bundled later, their SIL Open Font License texts and exact source versions must be added before distribution.
+Space Grotesk (variable, Medium/SemiBold) and IBM Plex Mono (Regular/Medium/SemiBold) are bundled under SIL Open Font License 1.1. Their copyright and licence texts are included in `app/src/main/assets/licenses/`.
 
 ## Release boundary
 

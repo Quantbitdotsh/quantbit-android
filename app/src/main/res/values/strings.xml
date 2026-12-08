@@ -1,4 +1,40 @@
 <resources>
     <string name="app_name">QUANTBIT</string>
     <string name="tagline">Private communication for the quantum era.</string>
+    <string name="preview_badge">UI PREVIEW</string>
+    <string name="preview_network">Offline preview</string>
+    <string name="preview_peer">@mika</string>
+    <string name="preview_peer_subtitle">Direct · demo peers</string>
+    <string name="preview_hint">Select a message to see its six layers</string>
+    <string name="preview_outgoing_text">Power is out here. Are you safe?</string>
+    <string name="preview_outgoing_status">Delivered mesh · 4 hops</string>
+    <string name="preview_outgoing_time">00:02.5</string>
+    <string name="preview_incoming_sender">mika</string>
+    <string name="preview_incoming_text">Safe. Got your message through the mesh.</string>
+    <string name="preview_incoming_time">00:06.0</string>
+    <string name="preview_only">Preview only</string>
+    <string name="now">now</string>
+    <string name="local_author">you</string>
+    <string name="message_hint">Message</string>
+    <string name="send_message">Send preview message</string>
+    <string name="empty_message">Type a message first</string>
+    <string name="anatomy_title">Message anatomy</string>
+    <string name="anatomy_caption">Target protocol QB-PQ1 · simulated structure</string>
+    <string name="close">Close</string>
+    <string-array name="anatomy_layer_labels">
+        <item>01 Payload · UTF-8</item>
+        <item>02 Handshake · QPX</item>
+        <item>03 Ciphertext · AEAD</item>
+        <item>04 Frame · BLE</item>
+        <item>05 Hop · TTL 7</item>
+        <item>06 Relay · sealed-sender</item>
+    </string-array>
+    <string-array name="anatomy_layer_descriptions">
+        <item>Message text, file chunk or transaction intent. Encrypted by the session ratchet.</item>
+        <item>ML-KEM-768 + X25519, signed with ML-DSA-65 + Ed25519.</item>
+        <item>ChaCha20-Poly1305 · 256-bit keys · 16 B tag. Tamper-evident.</item>
+        <item>Fragmented for Bluetooth, per-fragment MAC, padded size buckets.</item>
+        <item>Rotating mesh identifier every 15 min. No identities in clear.</item>
+        <item>Sealed to the recipient with hybrid KEM. The relay sees an opaque blob.</item>
+    </string-array>
 </resources>
